@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Logo Maker</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white;padding:20px}
+input,select,button{padding:12px;margin:6px;font-size:16px;border-radius:8px;border:0}
+button{background:#00c853;color:white;font-weight:bold}
+canvas{background:white;border-radius:12px;max-width:100%;margin-top:15px}
+</style>
+</head>
+<body>
+<h1>My Logo Maker</h1>
+<input id="name" value="My Logo" oninput="draw()">
+<br>
+<input type="color" id="bg" value="#000000" oninput="draw()">
+<input type="color" id="fg" value="#ffffff" oninput="draw()">
+<br>
+<select id="shape" onchange="draw()">
+<option value="circle">Circle</option>
+<option value="square">Square</option>
+</select>
+<br>
+<canvas id="c" width="500" height="500"></canvas>
+<br>
+<button onclick="download()">Download Logo</button>
+<script>
+function draw(){
+let c=document.getElementById('c'),x=c.getContext('2d');
+let name=document.getElementById('name').value;
+x.fillStyle=document.getElementById('bg').value;
+if(document.getElementById('shape').value=='circle'){
+x.clearRect(0,0,500,500);x.beginPath();x.arc(250,250,240,0,7);x.fill();
+}else{x.fillRect(0,0,500,500);}
+x.fillStyle=document.getElementById('fg').value;
+x.font='bold 60px Arial';x.textAlign='center';x.textBaseline='middle';
+x.fillText(name,250,250);
+}
+function download(){
+let a=document.createElement('a');
+a.download='my-logo.png';
+a.href=document.getElementById('c').toDataURL();
+a.click();
+}
+draw();
+</script>
+</body>
+</html>
